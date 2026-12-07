@@ -1,6 +1,8 @@
-# Relatórios municipais e estaduais de focos de calor
+# Monitoramento de Focos de Calor
 
-O [notebook do Tema 4](tema4.ipynb) usa os CSV mensais do Programa Queimadas do INPE para mostrar em quais dias houve mais detecções de fogo em um município ou estado.
+*Análise temporal e geração automatizada de relatórios com dados do INPE*
+
+O [notebook de análise](tema4.ipynb) lê os arquivos mensais do Programa Queimadas do INPE, seleciona os registros pelo código territorial e conta cada identificador de detecção uma vez. A série usa dias em UTC para comparar o volume de observações ao longo do período escolhido.
 
 ## Resultados de setembro de 2024
 
@@ -42,16 +44,14 @@ Os boletins usam todos os satélites presentes nos CSV mensais nacionais. A dist
 
 Consulte [decisões metodológicas](docs/DECISOES.md), [evidências e esquema](docs/EVIDENCIAS.md) e [roteiro de demonstração](docs/ROTEIRO.md).
 
+O desenvolvimento do código e dos testes contou com o apoio do OpenAI Codex. Os resultados publicados foram calculados a partir do arquivo oficial.
+
+## Referência bibliográfica
+
+VIRGINIO, Felipe. **Monitoramento de Focos de Calor**: Análise temporal e geração automatizada de relatórios com dados do INPE. Jacareí, SP: GitHub, 2026. Disponível em: <https://github.com/fezleep/inpe-relatorios-queimadas>. Acesso em: 7 dez. 2026.
+
 ---
 
-Desenvolvido por Felipe Virginio
-
-Análise e Desenvolvimento de Sistemas · Geoprocessamento · Dados
-
-Documentação atualizada em 7 de dezembro de 2026
-
-O desenvolvimento de código, testes e documentação teve assistência de IA (OpenAI Codex). Os resultados publicados foram calculados a partir do arquivo oficial.
-
-**Referência bibliográfica**
-
-VIRGINIO, Felipe. **Relatórios municipais e estaduais de focos de calor**. GitHub, 2026. Disponível em: <https://github.com/fezleep/inpe-relatorios-queimadas>. Acesso em: 7 dez. 2026.
+Felipe Virginio\
+Análise e Desenvolvimento de Sistemas | Geoprocessamento\
+Jacareí – SP · 2026

@@ -1,6 +1,22 @@
-# Relatórios de focos de calor
+# Relatórios municipais e estaduais de focos de calor
 
-O notebook [Tema 4](tema4.ipynb) transforma os CSV mensais do Programa Queimadas do INPE em relatórios municipais ou estaduais. Cada relatório contém uma interpretação do pico observado, contagem total, média diária, dias com detecção, figura e tabela diária. Os exemplos de setembro de 2024 estão em [Jacareí](exemplos/3524402/relatorio.html) e [São José dos Campos](exemplos/3549904/relatorio.html). Abra o HTML localmente, mantendo o PNG e o CSV na mesma pasta.
+O [notebook do Tema 4](tema4.ipynb) usa os CSV mensais do Programa Queimadas do INPE para mostrar em quais dias houve mais detecções de fogo em um município ou estado.
+
+## Resultados de setembro de 2024
+
+Os dois relatórios cobrem os mesmos 30 dias, de 1 a 30 de setembro, em UTC. A média diária inclui os dias com zero detecções.
+
+| Município e relatório | Detecções | Dias com detecção | Média diária | Pico diário |
+|---|---:|---:|---:|---|
+| [Jacareí/SP](exemplos/3524402/relatorio.html) | 63 | 13 | 2,10 | 11 em 13/09 |
+| [São José dos Campos/SP](exemplos/3549904/relatorio.html) | 68 | 14 | 2,27 | 20 em 27/09 |
+
+![Detecções diárias em Jacareí em setembro de 2024, com pico de 11 em 13 de setembro](exemplos/3524402/serie.png)
+
+## Funcionalidades
+
+- Gera um relatório HTML por região, com o total, a média diária, os dias com detecção e uma interpretação do pico.
+- Exporta a série diária em CSV e o gráfico em PNG. Para consultar o relatório localmente, mantenha os três arquivos na mesma pasta.
 
 ## Reproduzir no Windows
 
@@ -24,4 +40,18 @@ Edite apenas [config.json](config.json). Use datas inclusivas no formato AAAA-MM
 
 Os boletins usam todos os satélites presentes nos CSV mensais nacionais. A distribuição diária ajuda a selecionar datas para consulta aos registros de campo. Passagens de sensores, nuvens e observações repetidas do mesmo evento afetam as contagens. Um dia sem detecção não comprova ausência de fogo. A série não mede área queimada, causas ou exposição a poluentes. [Portal do Programa Queimadas](https://data.inpe.br/queimadas/) · [Catálogo de dados abertos](https://data.inpe.br/queimadas/dados-abertos/index.html)
 
-Consulte [decisões metodológicas](docs/DECISOES.md), [evidências e esquema](docs/EVIDENCIAS.md) e [roteiro de demonstração](docs/ROTEIRO.md). O desenvolvimento de código, testes e documentação teve assistência de IA (OpenAI Codex). Os resultados publicados foram calculados do arquivo oficial.
+Consulte [decisões metodológicas](docs/DECISOES.md), [evidências e esquema](docs/EVIDENCIAS.md) e [roteiro de demonstração](docs/ROTEIRO.md).
+
+---
+
+Desenvolvido por Felipe Virginio
+
+Análise e Desenvolvimento de Sistemas · Geoprocessamento · Dados
+
+Documentação atualizada em 7 de dezembro de 2026
+
+O desenvolvimento de código, testes e documentação teve assistência de IA (OpenAI Codex). Os resultados publicados foram calculados a partir do arquivo oficial.
+
+**Referência bibliográfica**
+
+VIRGINIO, Felipe. **Relatórios municipais e estaduais de focos de calor**. GitHub, 2026. Disponível em: <https://github.com/fezleep/inpe-relatorios-queimadas>. Acesso em: 7 dez. 2026.

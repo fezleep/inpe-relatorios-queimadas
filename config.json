@@ -1,0 +1,14 @@
+{
+  "inicio": "2024-09-01",
+  "fim": "2024-09-30",
+  "regioes": [
+    {
+      "codigo": "3524402",
+      "nome": "Jacareí/SP"
+    },
+    {
+      "codigo": "3549904",
+      "nome": "São José dos Campos/SP"
+    }
+  ]
+}

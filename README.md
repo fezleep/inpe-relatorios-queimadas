@@ -2,7 +2,9 @@
 
 ## Demonstração no Windows
 
-Abra iniciar.bat na raiz. Os exemplos de setembro de 2024 abrem imediatamente. Para uma consulta, escolha um território cadastrado em config.json e as datas UTC. A página lista os CSV mensais ausentes antes de oferecer o download. A disponibilidade de meses novos depende do catálogo do INPE. Cada geração fica em outputs/consultas. Feche o terminal para encerrar. Em um clone novo, prepare a .venv conforme as instruções abaixo.
+Abra `iniciar.bat`, selecione Jacareí/SP ou São José dos Campos/SP, informe as datas inclusivas em UTC e clique em **Gerar relatório**. A página acompanha a consulta e libera o link do novo relatório quando ele está pronto. Os exemplos históricos continuam disponíveis logo abaixo do formulário.
+
+O servidor local atende o navegador enquanto uma fila processa as consultas em segundo plano. Para cada mês do intervalo, ele verifica o cache em `data/` e obtém do INPE os arquivos ausentes ou inválidos. Durante a transferência, a página mostra os bytes recebidos e o tamanho total quando o servidor do INPE o informa. Os resultados ficam em `outputs/consultas/`, em uma pasta exclusiva por consulta. Mantenha o terminal aberto até a conclusão. Em um clone novo, prepare a `.venv` conforme as instruções abaixo.
 
 *Análise temporal e geração automatizada de relatórios com dados do INPE*
 
@@ -38,7 +40,7 @@ py -3.12 -m venv .venv
 
 O executor salva o notebook com as saídas em `outputs/tema4.ipynb` e os relatórios em `outputs/INICIO_FIM/CODIGO/`. Para uso interativo, rode `.\.venv\Scripts\python.exe -m notebook tema4.ipynb` e execute todas as células com o kernel do ambiente. O último comando de conferência acima é específico da configuração de demonstração.
 
-## Configurar outro recorte
+## Configurar o notebook ou cadastrar outra região
 
 Edite apenas [config.json](config.json). Use datas inclusivas no formato AAAA-MM-DD. Em `regioes`, informe uma ou mais entradas com o código territorial como texto (sete dígitos para município, dois para estado) e um nome para exibição. Por exemplo, `{"codigo":"35","nome":"Estado de São Paulo"}`. O filtro usa o código. Confira a correspondência com o nome no arquivo oficial. Use meses encerrados disponíveis em CSV e datas dentro da cobertura desse produto. Arquivos locais em `data/` são reutilizados.
 

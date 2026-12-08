@@ -1,4 +1,4 @@
-﻿# Evidências
+# Evidências
 
 ## Verificação inicial em 7 de dezembro de 2026
 
@@ -23,3 +23,9 @@ Cabeçalho observado, em ordem: id, lat, lon, data_hora_gmt, satelite, municipio
 - verificar_demo.py leu o CSV original com csv.DictReader da biblioteca padrão. As datas e contagens coincidiram com as 30 linhas de cada série exportada.
 - python -m unittest discover -s tests -v passou nos seis testes de município, estado, duplicatas, valores inválidos, limites inclusivos, intervalo invertido, série vazia, arquivo ausente e esquema incompatível.
 - python -m pip check informou que as dependências estavam consistentes.
+
+## Consulta web com o cache oficial
+
+A consulta web para Jacareí/SP, de 01 a 30/09/2024, reutilizou o CSV local de 408.041.015 bytes. A chamada de rede foi bloqueada durante a verificação. Uma segunda leitura com `csv.DictReader` agrupou os identificadores por dia e conferiu cada uma das 30 linhas do CSV gerado. Foram 63 detecções e o máximo diário foi 11.
+
+Os testes web usam respostas HTTP simuladas para outubro e novembro. Duas consultas simultâneas de 31/10 a 01/11 produziram séries independentes com uma detecção em cada dia e duas transferências ao todo. Os testes também cobrem conexão indisponível, resposta 404, tamanho divergente, conteúdo inválido e preservação do cache anterior após falha. Execute com `.\.venv\Scripts\python.exe -m unittest discover -s tests -v`.

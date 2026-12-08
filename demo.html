@@ -1,0 +1,14 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relatórios de queimadas</title>
+<style>body{max-width:48rem;margin:3rem auto;padding:0 1.2rem;font:1rem/1.6 system-ui;color:#193c39;background:#fafaf5}h1,h2{font-family:Georgia,serif}section,form{background:white;border:1px solid #c8d5ce;padding:1.2rem;margin:1rem 0}label{display:block;margin:.7rem 0}input,select,button{padding:.55rem;font:inherit;max-width:100%;box-sizing:border-box}button{background:#18594e;color:white;border:0;cursor:pointer}a{color:#125c51}#retorno{overflow-wrap:anywhere}</style>
+<main><h1>Relatórios de queimadas</h1>
+<section><h2>Exemplos de setembro de 2024</h2><ul>
+<li><a href="/exemplos/3524402/relatorio.html">Jacareí (SP)</a></li>
+<li><a href="/exemplos/3549904/relatorio.html">São José dos Campos (SP)</a></li></ul></section>
+<form method="post"><h2>Gerar relatório</h2><input type="hidden" name="token" value="{{ token }}">
+<label>Território <select name="codigo">{% for c,n in regioes.items() %}<option value="{{ c }}" {% if c == codigo %}selected{% endif %}>{{ n }} · {{ c }}</option>{% endfor %}</select></label>
+<label>Início (UTC) <input required type="date" name="inicio" value="{{ inicio }}" max="{{ hoje }}"></label>
+<label>Fim (UTC) <input required type="date" name="fim" value="{{ fim }}" max="{{ hoje }}"></label>
+<button>Gerar relatório</button>
+<div id="retorno" role="status">{% if erro %}<p>{{ erro }}</p>{% elif faltam %}<p>O cache local precisa dos seguintes arquivos do INPE:</p><ul>{% for nome in faltam %}<li>{{ nome }}</li>{% endfor %}</ul><button name="baixar" value="{{ faltam|join('|') }}">Baixar e gerar</button>{% endif %}</div></form></main>
+<script>const form=document.querySelector("form");form.oninput=()=>document.querySelector("#retorno").replaceChildren();form.onsubmit=()=>{const aviso=document.createElement("p");aviso.textContent="Preparando relatório…";form.append(aviso)};</script>

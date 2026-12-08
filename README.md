@@ -1,5 +1,9 @@
 # Monitoramento de Focos de Calor
 
+## Demonstração no Windows
+
+Abra iniciar.bat na raiz. Os exemplos de setembro de 2024 abrem imediatamente. Para uma consulta, escolha um território cadastrado em config.json e as datas UTC. A página lista os CSV mensais ausentes antes de oferecer o download. A disponibilidade de meses novos depende do catálogo do INPE. Cada geração fica em outputs/consultas. Feche o terminal para encerrar. Em um clone novo, prepare a .venv conforme as instruções abaixo.
+
 *Análise temporal e geração automatizada de relatórios com dados do INPE*
 
 O [notebook de análise](tema4.ipynb) lê os arquivos mensais do Programa Queimadas do INPE, seleciona os registros pelo código territorial e conta cada identificador de detecção uma vez. A série usa dias em UTC para comparar o volume de observações ao longo do período escolhido.
